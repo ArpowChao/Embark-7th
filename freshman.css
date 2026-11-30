@@ -12,28 +12,13 @@
   margin-inline: auto;
 }
 
-.freshman-nav {
+.freshman-brand {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 20px;
-  margin: 0 0 20px;
-}
-
-.freshman-nav a {
-  padding-block: 6px;
-  color: inherit;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  text-underline-offset: 4px;
-}
-
-.freshman-nav .freshman-brand {
-  display: inline-flex;
   align-items: center;
   gap: 9px;
-  text-decoration: none;
+  margin-bottom: 20px;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
 .freshman-brand span,
