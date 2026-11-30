@@ -231,6 +231,13 @@ body {
   transform: translateY(-2px);
 }
 
+.freshman-tab {
+  background: #edf7e9;
+  border-color: #c9e1bf;
+  color: #315b39;
+  text-decoration: none;
+}
+
 .tab-btn.active {
   background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   color: #FFFFFF;

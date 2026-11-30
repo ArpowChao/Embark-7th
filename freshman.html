@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="高二必修的專題課在學什麼？加入第七屆專籌當高一組員，跟著高二籌備成果展，看看一個問題如何從研究走到分享。">
+  <title>高一專籌招募｜第七屆專題籌備委員會</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="freshman.css">
+  <script src="freshman.js" defer></script>
+</head>
+<body class="freshman-page">
+  <div class="freshman-wrap">
+    <header class="freshman-brand">
+      <span aria-hidden="true">✿</span> 第七屆專題籌備委員會
+    </header>
+
+    <main>
+      <header class="freshman-hero">
+        <div>
+          <p class="freshman-eyebrow">高一組員招募</p>
+          <h1>升上高二前，<br>先認識專題</h1>
+          <p class="freshman-lead">專題是我們學校高二的必修課。加入專籌，跟著高二籌備成果展，你可以先看看一個好奇的問題，怎麼一步步變成有根據、說得清楚的發現。</p>
+          <a class="freshman-button" href="#signup">填寫高一報名表</a>
+        </div>
+        <section class="freshman-example" aria-labelledby="example-title">
+          <h2 id="example-title">專題是什麼？</h2>
+          <p>從一個你想弄懂的問題開始，找資料、做觀察，再用證據說明你的發現。以校園遮陽為例。</p>
+          <ol>
+            <li><strong>把問題問清楚</strong><span>校園哪裡最需要遮陽？</span></li>
+            <li><strong>找證據</strong><span>在同一時段量不同地點的溫度，記下有沒有遮蔭。</span></li>
+            <li><strong>說明你的發現</strong><span>畫出溫度地圖，用量到的資料解釋哪裡該優先加遮蔭。</span></li>
+          </ol>
+        </section>
+      </header>
+
+      <section class="freshman-learning" aria-labelledby="learning-title">
+        <h2 id="learning-title">為什麼要做專題？</h2>
+        <p>遇到沒有標準答案的問題，專題讓你練習自己找方向。你會和同學分工，判斷手上的資料能不能支持自己的想法，遇到卡關時一起調整做法，最後把理由說給別人聽。</p>
+      </section>
+
+      <section class="freshman-teams" aria-labelledby="teams-title">
+        <h2 id="teams-title">加入專籌，可以學到什麼？</h2>
+        <p>專籌是「專題籌備委員會」。你會以高一組員的身分協助籌備成果展，在整理作品資料、布展或記錄發表時，看看高二同學怎麼選題、用了哪些方法、又怎麼解釋結果。等你升上高二，也會更知道自己的專題可以從哪裡開始。</p>
+        <div class="freshman-team-grid">
+          <article class="freshman-team freshman-team-media">
+            <span class="team-icon" aria-hidden="true">📷</span>
+            <h3>資訊攝媒</h3>
+            <p>學著拍照、整理照片、拍攝和剪輯影片，也會測試網頁與 QR Code，幫大家找到成果展資訊、留下活動紀錄。</p>
+          </article>
+          <article class="freshman-team freshman-team-event">
+            <span class="team-icon" aria-hidden="true">📋</span>
+            <h3>活動行政</h3>
+            <p>一起設計團康、練習主持，也會管理 IG、撰寫貼文和宣傳文章。籌備時整理器材和工作清單、試走流程，展覽當天協助報到與引導。</p>
+          </article>
+          <article class="freshman-team freshman-team-design">
+            <span class="team-icon" aria-hidden="true">🎨</span>
+            <h3>美宣</h3>
+            <p>一起找版面靈感、做海報和指示牌，或幫忙布置展場，讓大家逛展時更容易找到方向。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="freshman-signup" id="signup" aria-labelledby="signup-title">
+        <h2 id="signup-title">高一組員報名</h2>
+        <p>填寫基本資料，再依照你想加入的順序排列三個組別。</p>
+
+        <form id="freshman-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzkFuYu6j-_YGkmkx3MB9rpKjdj2G-_BmoqR-DBU-zBCeIepE80jn4wxE2XzcddZ8hWrw/exec">
+          <div class="freshman-fields freshman-identity">
+            <div class="form-group">
+              <label for="freshman-class">班級</label>
+              <select id="freshman-class" name="class" required>
+                <option value="" disabled selected>請選擇班級</option>
+                <option value="101">101</option>
+                <option value="102">102</option>
+                <option value="103">103</option>
+                <option value="104">104</option>
+                <option value="105">105</option>
+                <option value="106">106</option>
+                <option value="107">107</option>
+                <option value="108">108</option>
+                <option value="109">109</option>
+                <option value="110">110</option>
+                <option value="111">111</option>
+                <option value="112">112</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="freshman-seat">座號</label>
+              <input id="freshman-seat" name="seat" type="number" min="1" max="38" inputmode="numeric" required>
+            </div>
+            <div class="form-group">
+              <label for="freshman-name">姓名</label>
+              <input id="freshman-name" name="name" type="text" autocomplete="name" maxlength="40" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="freshman-contact">聯絡方式</label>
+            <input id="freshman-contact" name="contact" type="text" placeholder="學校 Email 或 LINE ID" maxlength="160" required>
+          </div>
+          <fieldset class="freshman-preferences" aria-describedby="freshman-preference-note">
+            <legend>組別志願</legend>
+            <p class="freshman-note" id="freshman-preference-note">請選滿三個志願，每組只能選一次。</p>
+            <div class="freshman-fields">
+              <div class="form-group">
+                <label for="freshman-first-choice">第一志願</label>
+                <select id="freshman-first-choice" name="first_choice" required>
+                  <option value="" disabled selected>請選擇組別</option>
+                  <option value="資訊攝媒">資訊攝媒</option>
+                  <option value="活動行政">活動行政</option>
+                  <option value="美宣">美宣</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="freshman-second-choice">第二志願</label>
+                <select id="freshman-second-choice" name="second_choice" required>
+                  <option value="" disabled selected>請選擇組別</option>
+                  <option value="資訊攝媒">資訊攝媒</option>
+                  <option value="活動行政">活動行政</option>
+                  <option value="美宣">美宣</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="freshman-third-choice">第三志願</label>
+                <select id="freshman-third-choice" name="third_choice" required>
+                  <option value="" disabled selected>請選擇組別</option>
+                  <option value="資訊攝媒">資訊攝媒</option>
+                  <option value="活動行政">活動行政</option>
+                  <option value="美宣">美宣</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+          <div class="form-group">
+            <label for="freshman-interest">有什麼想學的？ <span class="freshman-optional">選填</span></label>
+            <textarea id="freshman-interest" name="interest" maxlength="500" rows="3" placeholder="例如：我想知道高二怎麼選題，也想學拍攝發表紀錄。"></textarea>
+          </div>
+          <p class="freshman-note" id="freshman-privacy">資料供籌委會處理本次報名與後續聯繫。每位同學填一次即可。</p>
+          <button class="freshman-button" id="freshman-submit" type="submit" aria-describedby="freshman-privacy freshman-status" disabled>送出高一報名</button>
+          <p class="freshman-status" id="freshman-status" role="status"></p>
+          <noscript><p>請開啟瀏覽器的 JavaScript 以提交報名。</p></noscript>
+        </form>
+
+        <div class="freshman-receipt" id="freshman-receipt" hidden>
+          <h3 id="freshman-receipt-title" tabindex="-1">已收到你的報名！</h3>
+          <p>籌委會會依你填寫的聯絡方式通知後續事項。如需調整資料，請透過 LINE 聯繫籌委會。</p>
+          <a class="freshman-button" href="https://line.me/ti/g2/el2z3XrT-3KD_LqV-qiLxFGWi6q7VnfdjmQWag?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">加入官方 LINE 社群</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

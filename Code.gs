@@ -8,6 +8,9 @@ const UPLOAD_FOLDER_ID = "1IWY248Kxp7at92PIZnwhVpSeMBsx0PG4";
 
 // 定義 Google Sheet 工作表名稱
 const SHEET_NAME = "報名名單";
+const FRESHMAN_SHEET_NAME = "高一組員報名";
+const FRESHMAN_HEADERS = ["報名時間", "班級", "座號", "姓名", "聯絡方式", "第一志願", "職位", "想學的內容", "名冊核對", "第二志願", "第三志願"];
+const FRESHMAN_CHOICES = ["資訊攝媒", "活動行政", "美宣"];
 
 // 🔐 定義學生名冊私有工作表名稱 (存放於管理員私有 Google 試算表中，絕不公開於前端，嚴格保護個資)
 const ROSTER_SHEET_NAME = "學生名冊";
@@ -35,7 +38,7 @@ const HEADERS = [
 /**
  * 取得或建立目標工作表 (支援主動開啟指定試算表或容器綁定)
  */
-function getTargetSheet() {
+function getTargetSheet(sheetName = SHEET_NAME, headers = HEADERS) {
   let ss = null;
   try {
     ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -51,13 +54,13 @@ function getTargetSheet() {
     throw new Error("無法連線至 Google 試算表，請確認 SPREADSHEET_ID 或試算表存取權限！");
   }
   
-  let sheet = ss.getSheetByName(SHEET_NAME);
+  let sheet = ss.getSheetByName(sheetName);
   
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
-    setupHeaders(sheet);
+    sheet = ss.insertSheet(sheetName);
+    setupHeaders(sheet, headers);
   } else if (sheet.getLastRow() === 0) {
-    setupHeaders(sheet);
+    setupHeaders(sheet, headers);
   }
   return sheet;
 }
@@ -65,9 +68,9 @@ function getTargetSheet() {
 /**
  * 初始化工作表表頭與美化排版
  */
-function setupHeaders(sheet) {
-  sheet.appendRow(HEADERS);
-  const headerRange = sheet.getRange(1, 1, 1, HEADERS.length);
+function setupHeaders(sheet, headers) {
+  sheet.appendRow(headers);
+  const headerRange = sheet.getRange(1, 1, 1, headers.length);
   
   // 溫馨橘黃色系表頭排版
   headerRange.setBackground("#FF8A5B")
@@ -81,7 +84,7 @@ function setupHeaders(sheet) {
   sheet.setFrozenRows(1);
   
   // 自動調整欄寬
-  for (let i = 1; i <= HEADERS.length; i++) {
+  for (let i = 1; i <= headers.length; i++) {
     sheet.setColumnWidth(i, 150);
   }
 }
@@ -102,6 +105,10 @@ function doPost(e) {
 
     const action = requestData.action || "submit";
     const data = requestData.data || requestData;
+
+    if (action === "submitFreshman") {
+      return submitFreshmanApplication(data);
+    }
 
     if (action === "submit") {
       const sheet = getTargetSheet();
@@ -292,6 +299,10 @@ function doGet(e) {
     const params = e.parameter || {};
     const action = params.action;
 
+    if (action === "freshmanStatus") {
+      return createJsonResponse({ status: "success", acceptsFreshman: true, preferenceCount: FRESHMAN_CHOICES.length });
+    }
+
     if (action === "get") {
       const qClass = String(params.class || "").trim();
       const qSeat = String(params.seat || "").trim();
@@ -405,6 +416,62 @@ function doGet(e) {
       status: "error",
       message: error.toString()
     });
+  }
+}
+
+/**
+ * 高一組員報名。重送時保留原紀錄，未吻合名冊的資料交由籌委會核對。
+ */
+function submitFreshmanApplication(data) {
+  const classNumber = String(data.class || "").trim();
+  const seatInput = String(data.seat || "").trim();
+  const seatNumber = Number(seatInput);
+  const name = String(data.name || "").trim();
+  const contact = String(data.contact || "").trim();
+  const preferences = [data.first_choice, data.second_choice, data.third_choice].map(choice => String(choice || "").trim());
+  const interest = String(data.interest || "").trim();
+
+  if (!/^1(?:0[1-9]|1[0-2])$/.test(classNumber) || !/^\d{1,2}$/.test(seatInput) || seatNumber < 1 || seatNumber > 38 ||
+      !name || name.length > 40 || !contact || contact.length > 160 || interest.length > 500) {
+    return createJsonResponse({ status: "error", message: "請確認班級、座號、姓名與聯絡方式，並檢查文字長度。" });
+  }
+  if (new Set(preferences).size !== FRESHMAN_CHOICES.length || !preferences.every(choice => FRESHMAN_CHOICES.includes(choice))) {
+    return createJsonResponse({ status: "error", message: "請選滿第一、第二和第三志願，每個志願須為不同組別。" });
+  }
+
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) {
+    return createJsonResponse({ status: "error", message: "報名系統忙碌中，請稍後再送出。" });
+  }
+
+  try {
+    const sheet = getTargetSheet(FRESHMAN_SHEET_NAME, FRESHMAN_HEADERS);
+    const rows = sheet.getDataRange().getValues();
+    const normalizedName = name.replace(/\s+/g, "");
+    const alreadySubmitted = rows.slice(1).some(row =>
+      String(row[1]).trim() === classNumber && Number(row[2]) === seatNumber &&
+      String(row[3]).replace(/\s+/g, "") === normalizedName
+    );
+
+    if (!alreadySubmitted) {
+      if (rows[0][5] === "想加入的組別") {
+        sheet.getRange(1, 6, 1, 6).setValues([FRESHMAN_HEADERS.slice(5)]);
+      }
+      const roster = verifyStudentRecord(sheet.getParent(), classNumber, seatNumber, name);
+      const rosterStatus = roster.hasRoster && roster.verified ? "名冊吻合" : "待人工核對";
+      // 避免試算表把使用者輸入當成公式。
+      const asText = value => /^[=+@'-]/.test(value) ? "'" + value : value;
+      const [firstChoice, secondChoice, thirdChoice] = preferences;
+      sheet.appendRow([new Date(), classNumber, seatNumber, asText(name), asText(contact), firstChoice, "組員", asText(interest), rosterStatus, secondChoice, thirdChoice]);
+      SpreadsheetApp.flush();
+    }
+
+    return createJsonResponse({ status: "success" });
+  } catch (error) {
+    console.error("Freshman registration failed:", error);
+    return createJsonResponse({ status: "error", message: "目前無法確認是否收到報名，請稍後再試。" });
+  } finally {
+    lock.releaseLock();
   }
 }
 
