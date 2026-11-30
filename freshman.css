@@ -172,10 +172,6 @@
   max-width: 46em;
 }
 
-.freshman-teams > p + p {
-  margin-top: 12px;
-}
-
 .freshman-team-grid,
 .freshman-fields {
   display: grid;
@@ -195,7 +191,7 @@
 }
 
 .freshman-team h3 {
-  margin-top: 10px;
+  margin-block: 10px 8px;
   font-size: 1.35rem;
 }
 
@@ -205,13 +201,6 @@
 
 .freshman-team-design .team-icon {
   background: #f9e5e3;
-}
-
-.team-count {
-  margin: 5px 0 10px;
-  color: #475f50;
-  font-size: 0.875rem;
-  font-weight: 700;
 }
 
 .freshman-signup {
