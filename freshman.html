@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="第七屆專題籌備委員會高一組員招募。從資訊攝媒、活動行政或美宣的小任務開始，跟著高二一起籌備專題成果展。">
+  <title>高一專籌招募｜第七屆專題籌備委員會</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="freshman.css">
+  <script src="freshman.js" defer></script>
+</head>
+<body class="freshman-page">
+  <div class="freshman-wrap">
+    <nav class="freshman-nav" aria-label="網站導覽">
+      <a class="freshman-brand" href="index.html"><span aria-hidden="true">✿</span> 第七屆專題籌備委員會</a>
+      <a href="index.html">回原報名頁</a>
+    </nav>
+
+    <main>
+      <header class="freshman-hero">
+        <div>
+          <p class="freshman-eyebrow">高一組員招募</p>
+          <h1>一起把專題<br>變成一場展覽</h1>
+          <p class="freshman-lead">第一次聽到「專題」也可以加入。跟著高二夥伴布置展場、試跑流程或記錄活動，從一件小任務開始學。</p>
+          <a class="freshman-button" href="#signup">填寫高一報名表</a>
+        </div>
+        <section class="freshman-example" aria-labelledby="example-title">
+          <h2 id="example-title">專題是什麼？</h2>
+          <p>專題是選一個好奇的問題，查資料、動手做，再把發現分享給大家。以校園遮陽為例。</p>
+          <ol>
+            <li><strong>想個問題</strong><span>校園哪裡最需要遮陽？</span></li>
+            <li><strong>動手研究</strong><span>量不同地點的溫度，畫成地圖。</span></li>
+            <li><strong>分享成果</strong><span>在成果展向大家介紹發現。</span></li>
+          </ol>
+        </section>
+      </header>
+
+      <section class="freshman-teams" aria-labelledby="teams-title">
+        <h2 id="teams-title">專籌在做什麼？</h2>
+        <p>專籌是「專題籌備委員會」，負責讓同學的專題能順利展出。這次已有 6 位高二成員，總召 1 人負責統籌，各組會帶高一組員一起做。</p>
+        <div class="freshman-team-grid">
+          <article class="freshman-team freshman-team-media">
+            <span class="team-icon" aria-hidden="true">📷</span>
+            <h3>資訊攝媒</h3>
+            <p class="team-count">高二 1 人</p>
+            <p>學著拍照、整理照片、測試網頁或掃描 QR Code，幫大家記錄和找到成果展資訊。</p>
+          </article>
+          <article class="freshman-team freshman-team-event">
+            <span class="team-icon" aria-hidden="true">📋</span>
+            <h3>活動行政</h3>
+            <p class="team-count">高二 2 人</p>
+            <p>幫忙整理器材和工作清單、試走活動流程，或在展覽當天協助報到與引導。</p>
+          </article>
+          <article class="freshman-team freshman-team-design">
+            <span class="team-icon" aria-hidden="true">🎨</span>
+            <h3>美宣</h3>
+            <p class="team-count">高二 2 人</p>
+            <p>一起找版面靈感、做海報和指示牌，或幫忙布置展場，讓大家逛展時更容易找到方向。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="freshman-signup" id="signup" aria-labelledby="signup-title">
+        <h2 id="signup-title">高一組員報名</h2>
+        <p>填寫基本資料和有興趣的組別。還在摸索的話，也可以選「還不確定」。</p>
+
+        <form id="freshman-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzkFuYu6j-_YGkmkx3MB9rpKjdj2G-_BmoqR-DBU-zBCeIepE80jn4wxE2XzcddZ8hWrw/exec">
+          <div class="freshman-fields freshman-identity">
+            <div class="form-group">
+              <label for="freshman-class">班級</label>
+              <select id="freshman-class" name="class" required>
+                <option value="" disabled selected>請選擇班級</option>
+                <option value="101">101</option>
+                <option value="102">102</option>
+                <option value="103">103</option>
+                <option value="104">104</option>
+                <option value="105">105</option>
+                <option value="106">106</option>
+                <option value="107">107</option>
+                <option value="108">108</option>
+                <option value="109">109</option>
+                <option value="110">110</option>
+                <option value="111">111</option>
+                <option value="112">112</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="freshman-seat">座號</label>
+              <input id="freshman-seat" name="seat" type="number" min="1" max="38" inputmode="numeric" required>
+            </div>
+            <div class="form-group">
+              <label for="freshman-name">姓名</label>
+              <input id="freshman-name" name="name" type="text" autocomplete="name" maxlength="40" required>
+            </div>
+          </div>
+          <div class="freshman-fields">
+            <div class="form-group">
+              <label for="freshman-contact">聯絡方式</label>
+              <input id="freshman-contact" name="contact" type="text" placeholder="學校 Email 或 LINE ID" maxlength="160" required>
+            </div>
+            <div class="form-group">
+              <label for="freshman-choice">想加入的組別</label>
+              <select id="freshman-choice" name="choice" required>
+                <option value="" disabled selected>請選擇組別</option>
+                <option value="資訊攝媒">資訊攝媒</option>
+                <option value="活動行政">活動行政</option>
+                <option value="美宣">美宣</option>
+                <option value="還不確定">還不確定</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="freshman-interest">有什麼想學的？ <span class="freshman-optional">選填</span></label>
+            <textarea id="freshman-interest" name="interest" maxlength="500" rows="3" placeholder="例如：我想學拍照，也想看看展覽怎麼布置。"></textarea>
+          </div>
+          <p class="freshman-note" id="freshman-privacy">資料供籌委會處理本次報名與後續聯繫。每位同學填一次即可。</p>
+          <button class="freshman-button" id="freshman-submit" type="submit" aria-describedby="freshman-privacy freshman-status" disabled>送出高一報名</button>
+          <p class="freshman-status" id="freshman-status" role="status"></p>
+          <noscript><p>請開啟瀏覽器的 JavaScript 以提交報名。</p></noscript>
+        </form>
+
+        <div class="freshman-receipt" id="freshman-receipt" hidden>
+          <h3 id="freshman-receipt-title" tabindex="-1">已收到你的報名！</h3>
+          <p>籌委會會依你填寫的聯絡方式通知後續事項。如需調整資料，請透過 LINE 聯繫籌委會。</p>
+          <a class="freshman-button" href="https://line.me/ti/g2/el2z3XrT-3KD_LqV-qiLxFGWi6q7VnfdjmQWag?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">加入官方 LINE 社群</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
