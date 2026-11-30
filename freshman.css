@@ -155,12 +155,25 @@
   display: block;
 }
 
+.freshman-learning,
 .freshman-teams {
   margin-block: clamp(30px, 5vw, 52px);
 }
 
+.freshman-learning {
+  padding: clamp(19px, 3vw, 28px);
+  border: 1px solid var(--freshman-border);
+  border-radius: var(--radius-md);
+  background: #edf6e9;
+}
+
+.freshman-learning > p,
 .freshman-teams > p {
   max-width: 46em;
+}
+
+.freshman-teams > p + p {
+  margin-top: 12px;
 }
 
 .freshman-team-grid,
