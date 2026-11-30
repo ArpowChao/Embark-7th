@@ -223,11 +223,20 @@
 }
 
 .freshman-fields {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.freshman-identity {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.freshman-preferences {
+  min-inline-size: 0;
+  border: 0;
+}
+
+.freshman-preferences legend {
+  font-weight: 700;
+}
+
+.freshman-preferences > p {
+  margin-bottom: 10px;
 }
 
 .freshman-signup .form-group {

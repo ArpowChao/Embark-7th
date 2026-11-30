@@ -67,7 +67,7 @@
 
       <section class="freshman-signup" id="signup" aria-labelledby="signup-title">
         <h2 id="signup-title">高一組員報名</h2>
-        <p>填寫基本資料和有興趣的組別。還在摸索的話，也可以選「還不確定」。</p>
+        <p>填寫基本資料，再依照你想加入的順序排列三個組別。</p>
 
         <form id="freshman-form" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbzkFuYu6j-_YGkmkx3MB9rpKjdj2G-_BmoqR-DBU-zBCeIepE80jn4wxE2XzcddZ8hWrw/exec">
           <div class="freshman-fields freshman-identity">
@@ -98,22 +98,43 @@
               <input id="freshman-name" name="name" type="text" autocomplete="name" maxlength="40" required>
             </div>
           </div>
-          <div class="freshman-fields">
-            <div class="form-group">
-              <label for="freshman-contact">聯絡方式</label>
-              <input id="freshman-contact" name="contact" type="text" placeholder="學校 Email 或 LINE ID" maxlength="160" required>
-            </div>
-            <div class="form-group">
-              <label for="freshman-choice">想加入的組別</label>
-              <select id="freshman-choice" name="choice" required>
-                <option value="" disabled selected>請選擇組別</option>
-                <option value="資訊攝媒">資訊攝媒</option>
-                <option value="活動行政">活動行政</option>
-                <option value="美宣">美宣</option>
-                <option value="還不確定">還不確定</option>
-              </select>
-            </div>
+          <div class="form-group">
+            <label for="freshman-contact">聯絡方式</label>
+            <input id="freshman-contact" name="contact" type="text" placeholder="學校 Email 或 LINE ID" maxlength="160" required>
           </div>
+          <fieldset class="freshman-preferences" aria-describedby="freshman-preference-note">
+            <legend>組別志願</legend>
+            <p class="freshman-note" id="freshman-preference-note">請選滿三個志願，每組只能選一次。</p>
+            <div class="freshman-fields">
+              <div class="form-group">
+                <label for="freshman-first-choice">第一志願</label>
+                <select id="freshman-first-choice" name="first_choice" required>
+                  <option value="" disabled selected>請選擇組別</option>
+                  <option value="資訊攝媒">資訊攝媒</option>
+                  <option value="活動行政">活動行政</option>
+                  <option value="美宣">美宣</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="freshman-second-choice">第二志願</label>
+                <select id="freshman-second-choice" name="second_choice" required>
+                  <option value="" disabled selected>請選擇組別</option>
+                  <option value="資訊攝媒">資訊攝媒</option>
+                  <option value="活動行政">活動行政</option>
+                  <option value="美宣">美宣</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="freshman-third-choice">第三志願</label>
+                <select id="freshman-third-choice" name="third_choice" required>
+                  <option value="" disabled selected>請選擇組別</option>
+                  <option value="資訊攝媒">資訊攝媒</option>
+                  <option value="活動行政">活動行政</option>
+                  <option value="美宣">美宣</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
           <div class="form-group">
             <label for="freshman-interest">有什麼想學的？ <span class="freshman-optional">選填</span></label>
             <textarea id="freshman-interest" name="interest" maxlength="500" rows="3" placeholder="例如：我想知道高二怎麼選題，也想學拍攝發表紀錄。"></textarea>

@@ -78,6 +78,6 @@
 
 ## 🌱 高一組員招募
 
-- 首頁的「高一專籌報名」連到 [`freshman.html`](freshman.html)。高一可以選資訊攝媒、活動行政、美宣，或「還不確定」，職位固定為組員。
+- 首頁的「高一專籌報名」連到 [`freshman.html`](freshman.html)。高一須將資訊攝媒、活動行政、美宣排為第一到第三志願，職位固定為組員。
 - 第一筆報名會在原試算表建立 `高一組員報名` 工作表。班級、座號與姓名相同的重送會保留第一筆。名冊未核對的資料會標示「待人工核對」。
-- 上線時，先把 [`Code.gs`](Code.gs) 更新到原 Apps Script 專案。在「部署 → 管理部署」把既有 Web App 切換到新版本，沿用原本的 `/exec` 網址。確認該網址加上 `?action=freshmanStatus` 會回傳 `acceptsFreshman: true`，再將前端變更合併到 `main` 供 GitHub Pages 部署。
+- 上線時，先把 [`Code.gs`](Code.gs) 更新到原 Apps Script 專案。在「部署 → 管理部署」把既有 Web App 切換到新版本，沿用原本的 `/exec` 網址。確認該網址加上 `?action=freshmanStatus` 會回傳 `acceptsFreshman: true` 和 `preferenceCount: 3`，再將前端變更合併到 `main` 供 GitHub Pages 部署。

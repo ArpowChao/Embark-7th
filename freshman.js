@@ -3,6 +3,20 @@ const submitButton = document.getElementById("freshman-submit");
 const statusMessage = document.getElementById("freshman-status");
 const receipt = document.getElementById("freshman-receipt");
 const endpoint = form.dataset.endpoint;
+const preferences = [...form.querySelectorAll(".freshman-preferences select")];
+
+function validatePreferences() {
+  const selected = new Set();
+  for (const preference of preferences) {
+    preference.setCustomValidity(selected.has(preference.value) ? "每個志願請選不同組別。" : "");
+    if (preference.value) selected.add(preference.value);
+  }
+}
+
+for (const preference of preferences) {
+  preference.addEventListener("change", validatePreferences);
+}
+validatePreferences();
 
 function showStatus(message, isError = false) {
   statusMessage.textContent = message;
@@ -22,7 +36,7 @@ async function checkRegistration() {
 
   try {
     const result = await readResponse(statusUrl);
-    if (result.status !== "success" || result.acceptsFreshman !== true) {
+    if (result.status !== "success" || result.acceptsFreshman !== true || result.preferenceCount !== preferences.length) {
       throw new Error("Freshman registration is unavailable");
     }
     submitButton.disabled = false;
